@@ -85,7 +85,7 @@ export default function DocumentViewer() {
       id: Date.now().toString(),
       lineNumber: selectedLine,
       author: mockCurrentUser.name,
-      avatar: mockCurrentUser.avatar,
+      avatar: mockCurrentUser.avatar || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face",
       content: newComment,
       timestamp: new Date(),
       replies: []

@@ -10,6 +10,7 @@ import SearchPage from "@/pages/Search";
 import Onboarding from "@/pages/Onboarding";
 import QA from "@/pages/QA";
 import DocumentViewer from "@/pages/DocumentViewer.jsx";
+import Documentation from "@/pages/Documentation.jsx";
 import GitHubIntegration from "@/pages/GitHubIntegration.jsx";
 
 function Router() {
@@ -21,6 +22,7 @@ function Router() {
         <Route path="/onboarding" component={Onboarding} />
         <Route path="/qa" component={QA} />
         <Route path="/github" component={GitHubIntegration} />
+        <Route path="/docs" component={Documentation} />
         <Route path="/docs/:id" component={DocumentViewer} />
         <Route path="/decisions/:id" component={DocumentViewer} />
         <Route path="/github/:id" component={DocumentViewer} />

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { mockCurrentUser, getSourceIcon, getSourceColor, formatTimeAgo } from "@/lib/mockData";
 import { Plus, FileText, Github, HelpCircle, Users, TrendingUp, Eye, MessageCircle } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Dashboard() {
   const { data: stats } = useQuery({
@@ -24,9 +25,9 @@ export default function Dashboard() {
   const activityData = Array.isArray(recentActivity) ? recentActivity : [];
 
   const popularContent = [
-    { title: "React Best Practices", views: 234 },
-    { title: "Database Migration Guide", views: 189 },
-    { title: "API Security Checklist", views: 156 },
+    { title: "React Best Practices", views: 234, id: "react-guide" },
+    { title: "Database Migration Guide", views: 189, id: "db-migration" },
+    { title: "API Security Checklist", views: 156, id: "api-security" },
   ];
 
   return (
@@ -197,20 +198,26 @@ export default function Dashboard() {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                <Button variant="outline" className="w-full justify-start">
-                  <Plus className="w-4 h-4 mr-3 text-primary" />
-                  <span className="text-sm font-medium">Create Document</span>
-                </Button>
+                <Link href="/docs">
+                  <Button variant="outline" className="w-full justify-start">
+                    <Plus className="w-4 h-4 mr-3 text-primary" />
+                    <span className="text-sm font-medium">Create Document</span>
+                  </Button>
+                </Link>
 
-                <Button variant="outline" className="w-full justify-start">
-                  <HelpCircle className="w-4 h-4 mr-3 text-accent" />
-                  <span className="text-sm font-medium">Ask Question</span>
-                </Button>
+                <Link href="/qa">
+                  <Button variant="outline" className="w-full justify-start">
+                    <HelpCircle className="w-4 h-4 mr-3 text-accent" />
+                    <span className="text-sm font-medium">Ask Question</span>
+                  </Button>
+                </Link>
 
-                <Button variant="outline" className="w-full justify-start">
-                  <Users className="w-4 h-4 mr-3 text-purple-600" />
-                  <span className="text-sm font-medium">Start Onboarding</span>
-                </Button>
+                <Link href="/onboarding">
+                  <Button variant="outline" className="w-full justify-start">
+                    <Users className="w-4 h-4 mr-3 text-purple-600" />
+                    <span className="text-sm font-medium">Start Onboarding</span>
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -223,18 +230,20 @@ export default function Dashboard() {
             <CardContent>
               <div className="space-y-3">
                 {popularContent.map((content, index) => (
-                  <div key={index} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors cursor-pointer">
-                    <div className={`w-2 h-2 bg-${index === 0 ? 'primary' : index === 1 ? 'accent' : 'orange-600'} rounded-full`} />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
-                        {content.title}
-                      </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center">
-                        <Eye className="w-3 h-3 mr-1" />
-                        {content.views} views
-                      </p>
+                  <Link key={index} href="/docs">
+                    <div className="flex items-center space-x-3 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors cursor-pointer">
+                      <div className={`w-2 h-2 bg-${index === 0 ? 'primary' : index === 1 ? 'accent' : 'orange-600'} rounded-full`} />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                          {content.title}
+                        </p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center">
+                          <Eye className="w-3 h-3 mr-1" />
+                          {content.views} views
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </CardContent>
