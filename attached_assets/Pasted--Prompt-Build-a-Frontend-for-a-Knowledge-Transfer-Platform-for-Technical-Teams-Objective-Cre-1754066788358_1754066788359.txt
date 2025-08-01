@@ -1,0 +1,90 @@
+🧠 Prompt: Build a Frontend for a Knowledge Transfer Platform for Technical Teams
+
+🎯 Objective:
+Create a responsive, intuitive frontend for a Knowledge Transfer Platform that centralizes and contextualizes technical knowledge across a software organization. The UI should help developers and team members easily search, access, and explore past decisions, GitHub activities (issues, PRs, changelogs), documents, meeting notes, and onboarding material.
+
+🛠️ Tech Stack (Frontend Only):
+React (JavaScript) for UI
+
+React Router for navigation
+
+Context API or Redux for state management
+
+Axios / Fetch API for calling backend endpoints (assume REST APIs are ready)
+
+Component Library: Use Material UI, ShadCN, or custom Tailwind-based styling (choose one)
+
+Markdown Renderer (e.g., react-markdown) for docs
+
+Search Integration (basic client-side filtering or prepare for Algolia/Lucene-based backend)
+
+💻 Core Features to Implement:
+🔍 1. Unified Search Page
+Input bar with filters for:
+
+Source (Docs, GitHub, Meetings, Wiki)
+
+Tags (Tech stack, Team, Feature)
+
+Search results with:
+
+Snippet previews
+
+Highlighted keywords
+
+Link to full content or timeline
+
+📚 2. Knowledge Hub Dashboard
+Sidebar: Categories like “Architecture,” “Decisions,” “Changelogs,” “PRs,” etc.
+
+Content cards: Show previews of latest knowledge items (doc, PR, decision logs)
+
+Timeline view to visualize project evolution
+
+🧭 3. Guided Onboarding Paths
+Step-by-step checklist UI for new team members
+
+Embed videos, docs, PRs, and FAQs
+
+Progress tracking per user
+
+🤖 4. Contextual Q&A
+Ask a question (text input)
+
+Suggest related docs, discussions, or code snippets
+
+Chat-like UI for historical question-answer archives
+
+📄 5. Document/PR Viewer
+Render markdown docs beautifully
+
+Embed code snippets
+
+Allow inline comments (read-only for now)
+
+🌐 Routes
+/ – Dashboard (overview of recent activity & suggestions)
+
+/search – Global search interface
+
+/onboarding – Guided onboarding steps
+
+/docs/:id – Document/PR viewer
+
+/qa – Q&A archive and ask page
+
+✅ Bonus Features (Optional)
+Dark/light theme toggle
+
+User role-based visibility (e.g., new joiner vs manager)
+
+Bookmarking knowledge items
+
+📦 Output
+Produce a frontend React app that:
+
+Can be connected to backend APIs for real-time data
+
+Supports demo mode with mock JSON
+
+Is cleanly structured (components, pages, hooks, services folders)
