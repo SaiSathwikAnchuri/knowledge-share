@@ -11,13 +11,16 @@ import { apiRequest } from "@/lib/queryClient";
 export default function Onboarding() {
   const queryClient = useQueryClient();
   
-  const { data: steps = [] } = useQuery({
+  const { data: stepsData = [] } = useQuery({
     queryKey: ["/api/onboarding/steps"],
   });
 
-  const { data: userProgress = [] } = useQuery({
+  const { data: userProgressData = [] } = useQuery({
     queryKey: ["/api/onboarding/progress", mockCurrentUser.id],
   });
+
+  const steps = Array.isArray(stepsData) ? stepsData : [];
+  const userProgress = Array.isArray(userProgressData) ? userProgressData : [];
 
   const updateProgressMutation = useMutation({
     mutationFn: async (data: { stepId: string; status: string }) => {
@@ -33,17 +36,17 @@ export default function Onboarding() {
     },
   });
 
-  const getStepStatus = (stepId: string) => {
-    const progress = userProgress.find((p: any) => p.stepId === stepId);
+  const getStepStatus = (stepId) => {
+    const progress = userProgress.find((p) => p.stepId === stepId);
     return progress?.status || "pending";
   };
 
   const getCurrentStepIndex = () => {
-    return steps.findIndex((step: any) => getStepStatus(step.id) === "in_progress") || 0;
+    return steps.findIndex((step) => getStepStatus(step.id) === "in_progress") || 0;
   };
 
   const getCompletedStepsCount = () => {
-    return steps.filter((step: any) => getStepStatus(step.id) === "completed").length;
+    return steps.filter((step) => getStepStatus(step.id) === "completed").length;
   };
 
   const progressPercentage = steps.length > 0 ? (getCompletedStepsCount() / steps.length) * 100 : 0;
@@ -121,7 +124,7 @@ export default function Onboarding() {
 
       {/* Onboarding Steps */}
       <div className="space-y-6">
-        {steps.map((step: any, index: number) => {
+        {steps.map((step, index) => {
           const status = getStepStatus(step.id);
           const isCompleted = status === "completed";
           const isInProgress = status === "in_progress";

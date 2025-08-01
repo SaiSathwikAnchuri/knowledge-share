@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Sidebar } from "./Sidebar";
-import { TopBar } from "./TopBar";
+import { Sidebar } from "./Sidebar.jsx";
+import { TopBar } from "./TopBar.jsx";
 import { ThemeProvider } from "@/hooks/useTheme";
 
 interface AppLayoutProps {

@@ -16,6 +16,8 @@ export default function DocumentViewer() {
     enabled: !!documentId,
   });
 
+  const docData = document || {};
+
   if (isLoading) {
     return (
       <div className="p-6 max-w-4xl mx-auto">
@@ -65,23 +67,23 @@ export default function DocumentViewer() {
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">
-                {document.title}
+                {docData.title || 'Untitled Document'}
               </h1>
               <div className="flex items-center space-x-4 text-sm text-slate-600 dark:text-slate-400">
-                <span>By {document.authorId}</span>
+                <span>By {docData.authorId || 'Unknown Author'}</span>
                 <span>•</span>
-                <span>{formatTimeAgo(new Date(document.updatedAt))}</span>
+                <span>{docData.updatedAt ? formatTimeAgo(new Date(docData.updatedAt)) : 'Recently'}</span>
                 <span>•</span>
                 <span className="flex items-center space-x-1">
                   <Eye className="w-3 h-3" />
-                  <span>{document.views} views</span>
+                  <span>{docData.views || 0} views</span>
                 </span>
               </div>
               <div className="flex items-center space-x-2 mt-3">
                 <Badge variant="secondary" className="capitalize">
-                  {document.type}
+                  {docData.type || 'document'}
                 </Badge>
-                {document.tags?.map((tag: string) => (
+                {docData.tags?.map((tag) => (
                   <Badge key={tag} variant="outline" className="text-xs">
                     {tag}
                   </Badge>
@@ -140,7 +142,7 @@ export default function DocumentViewer() {
                 },
               }}
             >
-              {document.content}
+              {docData.content || 'No content available.'}
             </ReactMarkdown>
           </div>
 

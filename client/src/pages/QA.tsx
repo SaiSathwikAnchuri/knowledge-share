@@ -14,15 +14,17 @@ import { apiRequest } from "@/lib/queryClient";
 export default function QA() {
   const [questionTitle, setQuestionTitle] = useState("");
   const [questionDescription, setQuestionDescription] = useState("");
-  const [questionCategory, setQuestionCategory] = useState("Technical Question");
+  const [questionCategory, setQuestionCategory] = useState("technical");
   const [questionTags, setQuestionTags] = useState("");
   const [showForm, setShowForm] = useState(false);
   
   const queryClient = useQueryClient();
 
-  const { data: questions = [], isLoading } = useQuery({
+  const { data: questionsData = [], isLoading } = useQuery({
     queryKey: ["/api/questions"],
   });
+
+  const questions = Array.isArray(questionsData) ? questionsData : [];
 
   const submitQuestionMutation = useMutation({
     mutationFn: async (data: any) => {
@@ -138,10 +140,10 @@ export default function QA() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Technical Question">Technical Question</SelectItem>
-                      <SelectItem value="Process Question">Process Question</SelectItem>
-                      <SelectItem value="Architecture">Architecture</SelectItem>
-                      <SelectItem value="Best Practices">Best Practices</SelectItem>
+                      <SelectItem value="technical">Technical Question</SelectItem>
+                      <SelectItem value="process">Process Question</SelectItem>
+                      <SelectItem value="architecture">Architecture</SelectItem>
+                      <SelectItem value="practices">Best Practices</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -194,7 +196,7 @@ export default function QA() {
             </div>
           ) : questions.length > 0 ? (
             <div className="space-y-6">
-              {questions.map((question: any) => (
+              {questions.map((question) => (
                 <div key={question.id} className="border-b border-slate-200 dark:border-slate-700 pb-6 last:border-b-0">
                   <div className="flex items-start space-x-4">
                     <Avatar className="w-10 h-10">

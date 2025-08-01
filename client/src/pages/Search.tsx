@@ -16,7 +16,7 @@ export default function SearchPage() {
   const [sortBy, setSortBy] = useState("relevance");
 
   const { data: searchResults, isLoading } = useQuery({
-    queryKey: ["/api/knowledge", { search: searchQuery, type: sourceFilter, tags: tagFilter, teamId: teamFilter }],
+    queryKey: ["/api/knowledge", { search: searchQuery, type: sourceFilter === "all" ? "" : sourceFilter, tags: tagFilter === "all" ? "" : tagFilter, teamId: teamFilter === "all" ? "" : teamFilter }],
     enabled: searchQuery.length > 0,
   });
 
@@ -24,7 +24,7 @@ export default function SearchPage() {
     // The query will automatically refetch due to the searchQuery dependency
   };
 
-  const results = searchResults || [];
+  const results = Array.isArray(searchResults) ? searchResults : [];
   const resultsCount = results.length;
 
   const highlightText = (text: string, query: string) => {
@@ -74,7 +74,7 @@ export default function SearchPage() {
                     <SelectValue placeholder="All Sources" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All Sources</SelectItem>
+                    <SelectItem value="all">All Sources</SelectItem>
                     <SelectItem value="documentation">Documentation</SelectItem>
                     <SelectItem value="github">GitHub</SelectItem>
                     <SelectItem value="meeting">Meeting Notes</SelectItem>
@@ -93,7 +93,7 @@ export default function SearchPage() {
                     <SelectValue placeholder="All Tags" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All Tags</SelectItem>
+                    <SelectItem value="all">All Tags</SelectItem>
                     <SelectItem value="react">React</SelectItem>
                     <SelectItem value="api">API</SelectItem>
                     <SelectItem value="database">Database</SelectItem>
@@ -112,7 +112,7 @@ export default function SearchPage() {
                     <SelectValue placeholder="All Teams" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All Teams</SelectItem>
+                    <SelectItem value="all">All Teams</SelectItem>
                     <SelectItem value="frontend">Frontend</SelectItem>
                     <SelectItem value="backend">Backend</SelectItem>
                     <SelectItem value="devops">DevOps</SelectItem>

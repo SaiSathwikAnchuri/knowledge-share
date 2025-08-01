@@ -124,6 +124,8 @@ export class MemStorage implements IStorage {
         tags: ["api", "authentication", "security"],
         authorId: mockUsers[1].id,
         teamId: "backend",
+        sourceUrl: null,
+        metadata: null,
         views: 142,
         votes: 12,
         createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
@@ -139,6 +141,8 @@ export class MemStorage implements IStorage {
         tags: ["react", "frontend", "javascript"],
         authorId: mockUsers[0].id,
         teamId: "frontend",
+        sourceUrl: null,
+        metadata: null,
         views: 234,
         votes: 18,
         createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
@@ -217,7 +221,9 @@ export class MemStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
     const user: User = { 
-      ...insertUser, 
+      ...insertUser,
+      role: insertUser.role || "developer",
+      avatar: insertUser.avatar || null,
       id,
       createdAt: new Date(),
     };
@@ -274,6 +280,8 @@ export class MemStorage implements IStorage {
     const item: KnowledgeItem = {
       ...insertItem,
       id,
+      sourceUrl: insertItem.sourceUrl || null,
+      metadata: insertItem.metadata || null,
       views: 0,
       votes: 0,
       createdAt: new Date(),
@@ -324,6 +332,7 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const question: Question = {
       ...insertQuestion,
+      tags: insertQuestion.tags || [],
       id,
       status: "open",
       views: 0,
@@ -429,7 +438,7 @@ export class MemStorage implements IStorage {
     const activities = [];
     
     // Add knowledge items as activities
-    for (const item of this.knowledgeItems.values()) {
+    for (const item of Array.from(this.knowledgeItems.values())) {
       const author = this.users.get(item.authorId);
       if (author) {
         activities.push({

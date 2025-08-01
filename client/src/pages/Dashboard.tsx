@@ -21,7 +21,7 @@ export default function Dashboard() {
     teamMembers: 18,
   };
 
-  const activityData = recentActivity || [];
+  const activityData = Array.isArray(recentActivity) ? recentActivity : [];
 
   const popularContent = [
     { title: "React Best Practices", views: 234 },
