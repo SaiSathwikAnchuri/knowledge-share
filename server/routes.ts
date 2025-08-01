@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { githubService } from "./github";
 import { insertKnowledgeItemSchema, insertQuestionSchema, insertAnswerSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -140,6 +141,122 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(activity);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch recent activity" });
+    }
+  });
+
+  // GitHub Integration Routes
+  app.get("/api/github/repos/:owner", async (req, res) => {
+    try {
+      const { owner } = req.params;
+      const repos = await githubService.getUserRepositories(owner);
+      const knowledgeItems = repos.map(repo => githubService.convertRepoToKnowledgeItem(repo));
+      res.json(knowledgeItems);
+    } catch (error) {
+      console.error('GitHub repos error:', error);
+      res.status(500).json({ error: error.message || "Failed to fetch GitHub repositories" });
+    }
+  });
+
+  app.get("/api/github/issues/:owner/:repo", async (req, res) => {
+    try {
+      const { owner, repo } = req.params;
+      const issues = await githubService.getRepositoryIssues(owner, repo);
+      const knowledgeItems = issues.map(issue => 
+        githubService.convertIssueToKnowledgeItem(issue, `${owner}/${repo}`)
+      );
+      res.json(knowledgeItems);
+    } catch (error) {
+      console.error('GitHub issues error:', error);
+      res.status(500).json({ error: error.message || "Failed to fetch GitHub issues" });
+    }
+  });
+
+  app.get("/api/github/pulls/:owner/:repo", async (req, res) => {
+    try {
+      const { owner, repo } = req.params;
+      const pulls = await githubService.getRepositoryPullRequests(owner, repo);
+      const knowledgeItems = pulls.map(pr => 
+        githubService.convertPRToKnowledgeItem(pr, `${owner}/${repo}`)
+      );
+      res.json(knowledgeItems);
+    } catch (error) {
+      console.error('GitHub pulls error:', error);
+      res.status(500).json({ error: error.message || "Failed to fetch GitHub pull requests" });
+    }
+  });
+
+  app.get("/api/github/commits/:owner/:repo", async (req, res) => {
+    try {
+      const { owner, repo } = req.params;
+      const commits = await githubService.getRepositoryCommits(owner, repo);
+      const knowledgeItems = commits.map(commit => 
+        githubService.convertCommitToKnowledgeItem(commit, `${owner}/${repo}`)
+      );
+      res.json(knowledgeItems);
+    } catch (error) {
+      console.error('GitHub commits error:', error);
+      res.status(500).json({ error: error.message || "Failed to fetch GitHub commits" });
+    }
+  });
+
+  // Sync GitHub data to storage
+  app.post("/api/github/sync", async (req, res) => {
+    try {
+      const { owner, repo, types } = req.body;
+      const syncedItems = [];
+
+      if (!owner) {
+        return res.status(400).json({ error: "Owner parameter is required" });
+      }
+
+      // Sync repositories
+      if (!types || types.includes('repos')) {
+        try {
+          const repos = await githubService.getUserRepositories(owner);
+          for (const repo of repos.slice(0, 10)) { // Limit to prevent overwhelming
+            const knowledgeItem = githubService.convertRepoToKnowledgeItem(repo);
+            const created = await storage.createKnowledgeItem(knowledgeItem);
+            syncedItems.push(created);
+          }
+        } catch (error) {
+          console.error('Error syncing repos:', error);
+        }
+      }
+
+      // Sync issues and PRs for specific repo
+      if (repo && (!types || types.includes('issues'))) {
+        try {
+          const issues = await githubService.getRepositoryIssues(owner, repo);
+          for (const issue of issues.slice(0, 10)) {
+            const knowledgeItem = githubService.convertIssueToKnowledgeItem(issue, `${owner}/${repo}`);
+            const created = await storage.createKnowledgeItem(knowledgeItem);
+            syncedItems.push(created);
+          }
+        } catch (error) {
+          console.error('Error syncing issues:', error);
+        }
+      }
+
+      if (repo && (!types || types.includes('pulls'))) {
+        try {
+          const pulls = await githubService.getRepositoryPullRequests(owner, repo);
+          for (const pr of pulls.slice(0, 10)) {
+            const knowledgeItem = githubService.convertPRToKnowledgeItem(pr, `${owner}/${repo}`);
+            const created = await storage.createKnowledgeItem(knowledgeItem);
+            syncedItems.push(created);
+          }
+        } catch (error) {
+          console.error('Error syncing pulls:', error);
+        }
+      }
+
+      res.json({ 
+        message: `Synced ${syncedItems.length} items from GitHub`,
+        items: syncedItems
+      });
+    } catch (error) {
+      console.error('GitHub sync error:', error);
+      res.status(500).json({ error: error.message || "Failed to sync GitHub data" });
     }
   });
 

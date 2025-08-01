@@ -26,7 +26,7 @@ const navigationItems = [
 const knowledgeItems = [
   { path: "/docs", icon: FileText, label: "Documentation", badge: "142" },
   { path: "/decisions", icon: Scale, label: "Decisions", badge: "28" },
-  { path: "/github", icon: Github, label: "GitHub Activity", badge: "12" },
+  { path: "/github", icon: Github, label: "GitHub", badge: "12" },
   { path: "/meetings", icon: Users, label: "Meeting Notes", badge: "56" },
 ];
 
