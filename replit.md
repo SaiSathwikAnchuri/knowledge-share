@@ -46,9 +46,20 @@ Preferred communication style: Simple, everyday language.
 ### Knowledge Management Features
 - **Search Functionality**: Advanced search with filtering by source type, tags, and teams
 - **Content Types**: Support for documentation, decisions, GitHub activity, meeting notes, and Q&A
+- **GitHub Integration**: Real-time data fetching from GitHub repositories, issues, pull requests, and commits
+- **Document Viewer**: Enhanced markdown rendering with syntax highlighting and inline commenting
 - **Onboarding System**: Guided step-by-step onboarding paths for new team members
 - **Progress Tracking**: User progress monitoring for onboarding and knowledge consumption
 - **Content Organization**: Tag-based categorization and team-based content filtering
+
+### Enhanced Document/PR Viewer Features
+- **Beautiful Markdown Rendering**: Custom styled headings, blockquotes, lists, and links
+- **Syntax Highlighted Code**: Line-numbered code blocks with copy-to-clipboard functionality
+- **Inline Comments**: Click on any line number to add contextual comments (read-only display)
+- **Comment Threading**: Support for replies and threaded discussions on code/document lines
+- **Code Interaction**: Hover effects, line highlighting, and comment indicators
+- **Responsive Layout**: Side-by-side content and comments with sticky sidebar
+- **External Links**: Direct links to source repositories and documents
 
 ## External Dependencies
 

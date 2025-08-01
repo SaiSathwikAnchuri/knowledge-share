@@ -9,7 +9,7 @@ import Dashboard from "@/pages/Dashboard";
 import SearchPage from "@/pages/Search";
 import Onboarding from "@/pages/Onboarding";
 import QA from "@/pages/QA";
-import DocumentViewer from "@/pages/DocumentViewer";
+import DocumentViewer from "@/pages/DocumentViewer.jsx";
 import GitHubIntegration from "@/pages/GitHubIntegration.jsx";
 
 function Router() {
